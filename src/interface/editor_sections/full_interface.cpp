@@ -749,6 +749,11 @@ void FullInterface::previewPreset() {
     preset_preview_->play();
 }
 
+void FullInterface::stopPresetPreview() {
+  if (preset_preview_)
+    preset_preview_->stop();
+}
+
 void FullInterface::showAboutSection() {
   ScopedLock lock(open_gl_critical_section_);
   about_section_->setVisible(true);

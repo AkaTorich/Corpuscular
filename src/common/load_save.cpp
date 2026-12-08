@@ -1412,6 +1412,12 @@ void LoadSave::saveAnimateWidgets(bool animate_widgets) {
   saveJsonToConfig(data);
 }
 
+void LoadSave::savePreviewPresets(bool preview_presets) {
+  json data = getConfigJson();
+  data["preview_presets"] = preview_presets;
+  saveJsonToConfig(data);
+}
+
 void LoadSave::saveDisplayHzFrequency(bool hz_frequency) {
   json data = getConfigJson();
   data["hz_frequency"] = hz_frequency;
@@ -1684,6 +1690,15 @@ bool LoadSave::shouldAnimateWidgets() {
     return true;
 
   return data["animate_widgets"];
+}
+
+bool LoadSave::shouldPreviewPresets() {
+  json data = getConfigJson();
+
+  if (!data.count("preview_presets"))
+    return true;
+
+  return data["preview_presets"];
 }
 
 bool LoadSave::displayHzFrequency() {

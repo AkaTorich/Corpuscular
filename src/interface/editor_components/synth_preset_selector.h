@@ -52,6 +52,7 @@ class SynthPresetSelector : public SynthSection,
       kClearSkin,
       kLogOut,
       kLogIn,
+      kTogglePreview,
       kNumMenuItems
     };
 

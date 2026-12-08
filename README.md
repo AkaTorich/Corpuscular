@@ -26,7 +26,8 @@ Author of the changes: AkaTorich, 2026.
   `Documents\Corpuscular`; an existing folder is never rebuilt.
 - **Preview on preset switch:** a picked preset plays one note for 5 seconds; while the DAW plays there is no
   preview, and a note the DAW holds goes on with the new preset (the standalone app has no transport and always
-  previews).
+  previews). **Preset Preview: On / Off** in the main menu (the three stripes) switches it off altogether; the
+  choice is kept for every instance.
 - **Undo / redo** for every control: the two arrows right of the preset name.
 - **Default skin "Corpuscular TI"**, plus the built-in skins Psy Night Stage, Psy Day Stage and Neon Tubes.
 - **No network at all:** no sign in, downloads or update checks (`CORPUSCULAR_NO_NETWORK`).

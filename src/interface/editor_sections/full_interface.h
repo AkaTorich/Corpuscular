@@ -135,6 +135,7 @@ class FullInterface : public SynthSection, public AuthenticationSection::Listene
 
     // Plays the just loaded preset for a few seconds (preset browser, arrows, generator)
     void previewPreset();
+    void stopPresetPreview();
 
     void effectsMoved() override;
     void modulationsScrolled() override;

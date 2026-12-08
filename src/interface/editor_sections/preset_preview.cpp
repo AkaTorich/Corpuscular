@@ -9,6 +9,7 @@
 
 #include "preset_preview.h"
 
+#include "load_save.h"
 #include "synth_base.h"
 
 namespace {
@@ -58,8 +59,8 @@ void PresetPreview::play() {
     keyboard->noteOff(kMidiChannel, note_, 0.0f);
   note_ = -1;
 
-  // While the DAW plays there is no preview at all
-  if (synth_->isHostPlaying()) {
+  // No preview while the DAW plays, or when it is switched off in the main menu
+  if (synth_->isHostPlaying() || !LoadSave::shouldPreviewPresets()) {
     stopTimer();
     return;
   }

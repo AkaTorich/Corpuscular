@@ -59,6 +59,13 @@ namespace {
       preset_selector->signOut();
     else if (result == SynthPresetSelector::kLogIn)
       preset_selector->signIn();
+    else if (result == SynthPresetSelector::kTogglePreview) {
+      bool preview = !LoadSave::shouldPreviewPresets();
+      LoadSave::savePreviewPresets(preview);
+      FullInterface* full_interface = preset_selector->findParentComponentOfClass<FullInterface>();
+      if (!preview && full_interface)
+        full_interface->stopPresetPreview();
+    }
   }
 
   String redactEmail(const String& email) {
@@ -205,6 +212,7 @@ void SynthPresetSelector::showPopupMenu(Component* anchor) {
   options.addItem(kExportBank, "Export Bank");
   options.addItem(-1, "");
   options.addItem(kInitPreset, "Initialize Preset");
+  options.addItem(kTogglePreview, LoadSave::shouldPreviewPresets() ? "Preset Preview: On" : "Preset Preview: Off");
   options.addItem(-1, "");
   options.addItem(kLoadTuning, "Load Tuning File");
   if (!hasDefaultTuning())

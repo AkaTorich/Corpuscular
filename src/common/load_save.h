@@ -121,6 +121,7 @@ class LoadSave {
     static bool shouldWorkOffline();
     static std::string getLoadedSkin();
     static bool shouldAnimateWidgets();
+    static bool shouldPreviewPresets();
     static bool displayHzFrequency();
     static bool authenticated();
     static int getOversamplingAmount();
@@ -138,6 +139,7 @@ class LoadSave {
     static void saveWorkOffline(bool work_offline);
     static void saveLoadedSkin(const std::string& name);
     static void saveAnimateWidgets(bool animate_widgets);
+    static void savePreviewPresets(bool preview_presets);
     static void saveDisplayHzFrequency(bool display_hz);
     static void saveAuthenticated(bool authenticated);
     static void saveWindowSize(float window_size);
